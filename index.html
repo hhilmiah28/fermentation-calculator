@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fermentation Calculator</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: transparent;
+            margin: 0;
+            padding: 10px;
+            color: #37352f;
+        }
+        .calculator-card {
+            background: #ffffff;
+            border: 1px solid #e3e2e0;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 450px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        h2 { color: #2E7D32; font-size: 20px; margin-top: 0; margin-bottom: 20px; font-weight: 700; }
+        h3 { font-size: 16px; margin-top: 20px; margin-bottom: 12px; color: #444; }
+        .input-group { margin-bottom: 16px; }
+        label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; color: #555; }
+        input[type="number"], input[type="range"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            border: 1px solid #e3e2e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .slider-val { font-size: 12px; color: #888; margin-top: 4px; display: block; text-align: right; }
+        .result-box {
+            background-color: #EDF7ED;
+            border-left: 4px solid #4CAF50;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1E4620;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>## Fermentation Calculator</h2>
+    
+    <div class="input-group">
+        <label>Organic material weight (kg)</label>
+        <input type="number" id="weight" value="10.0" min="1.0" step="0.1" oninput="calculate()">
+    </div>
+
+    <div class="input-group">
+        <label>Water ratio (L per kg material)</label>
+        <input type="range" id="ratio" min="0.5" max="5.0" value="2.0" step="0.1" oninput="updateRatioVal(); calculate();">
+        <span class="slider-val" id="ratio-val">2.0 L/kg</span>
+    </div>
+
+    <div class="input-group">
+        <label>Fermentation temperature (°C)</label>
+        <input type="range" id="temp" min="15" max="50" value="30" step="1" oninput="updateTempVal(); calculate();">
+        <span class="slider-val" id="temp-val">30 °C</span>
+    </div>
+
+    <h3>📊 Results</h3>
+    <div class="result-box" id="res-water">💧 Water needed: 20.0 L</div>
+    <div class="result-box" id="res-molasses">🍯 Molasses needed: 1.0 L</div>
+    <div class="result-box" id="res-days">⏳ Fermentation time: 14 days</div>
+</div>
+
+<script>
+function updateRatioVal() {
+    document.getElementById('ratio-val').innerText = document.getElementById('ratio').value + " L/kg";
+}
+function updateTempVal() {
+    document.getElementById('temp-val').innerText = document.getElementById('temp').value + " °C";
+}
+function calculate() {
+    let weight = parseFloat(document.getElementById('weight').value) || 0;
+    let ratio = parseFloat(document.getElementById('ratio').value);
+    let temp = parseInt(document.getElementById('temp').value);
+
+    let water = weight * ratio;
+    let molasses = water * 0.05;
+    let days = 7;
+
+    if (temp < 20) { days = 21; }
+    else if (temp <= 30) { days = 14; }
+
+    document.getElementById('res-water').innerText = "💧 Water needed: " + water.toFixed(1) + " L";
+    document.getElementById('res-molasses').innerText = "🍯 Molasses needed: " + molasses.toFixed(1) + " L";
+    document.getElementById('res-days').innerText = "⏳ Fermentation time: " + days + " days";
+}
+</script>
+</body>
+</html><h1>👋 Hello World!</h1>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
